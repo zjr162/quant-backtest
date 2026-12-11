@@ -1,0 +1,9 @@
+services:
+  backtest:
+    build:
+      context: .
+      args:
+        PYTHON_BASE_IMAGE: ${PYTHON_BASE_IMAGE:-public.ecr.aws/docker/library/python:3.11-slim}
+    volumes:
+      - ./data:/app/data
+      - ./runs:/app/runs
