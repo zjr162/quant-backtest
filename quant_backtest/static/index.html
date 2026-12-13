@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回测工作台 · 量研</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#295df5"/><path d="M8 25v-7l5-4v11zm8 0V12l5 4v9zm8 0V13l5-5v17z" fill="white"/></svg>量研</div>
+<nav><button class="active" id="home" data-icon="grid">回测工作台</button><button id="history" data-icon="clock">运行历史</button></nav>
+<div id="connection"><i></i>本地引擎</div>
+</div></header>
+<main class="wrap">
+<div id="error" role="alert" hidden></div>
+<div id="workspace">
+<div class="bar title"><h1 id="title">策略回测</h1><span class="badge">日线</span><span id="range"></span>
+<div class="actions"><button id="audit" disabled>聚宽对账</button><button id="save" data-icon="download" disabled>导出报告</button><button class="primary" id="run" form="settings" disabled><svg viewBox="0 0 20 20"><path d="M5 3L16 10L5 17Z" fill="currentColor"/></svg><span>运行回测</span></button></div></div>
+<div class="layout">
+<form id="settings" class="panel">
+<h2 data-icon="settings">回测配置<small id="dirty" hidden>已修改 · 待运行</small></h2>
+<label>策略<select id="strategy"></select></label>
+<label>数据样本<select id="sample"></select></label>
+<div class="bar between"><label for="start">回测区间</label><small id="count"></small></div>
+<div class="pair"><select aria-label="开始交易日" id="start"></select><span>至</span><select aria-label="结束交易日" id="end"></select></div>
+<label>初始资金（元）<input id="cash" type="number" min="0.01" max="1000000000" step="0.01" value="100000" required></label>
+<label id="poolLabel" hidden>股票池<select id="pool"></select><small id="coverage" role="status"></small></label>
+<button type="button" id="inspect" class="link" hidden>检查行情覆盖与缺口</button>
+<div class="pair" id="ma" hidden><label>短周期<input type="number" min="1" id="fast" value="5" required></label><label>长周期<input type="number" min="2" id="slow" value="20" required></label></div>
+<dl id="rules"></dl>
+</form>
+<section class="results">
+<div class="panel metrics" id="metrics"></div>
+<div class="panel graph">
+<div class="bar between"><h2>策略表现</h2><div id="modes" class="switch"><button class="active">收益率</button><button>净值</button><button>回撤</button></div></div>
+<div class="bar legend"><b></b><span id="legend">累计收益率</span><span id="hint">点击曲线查看当日明细</span></div>
+<div id="plot"><canvas aria-label="逐日表现，使用左右方向键选择日期，回车查看当日明细" tabindex="0"></canvas><div id="tip" hidden></div></div>
+</div></section></div>
+<section id="detail" class="panel">
+<div class="bar toolbar"><nav id="tabs"><button class="active">成交明细</button><button>全部委托</button><button>每日持仓</button><button>账户流水</button><button>选股排名</button></nav>
+<div class="filters"><select id="day" aria-label="筛选交易日"></select><input id="search" type="search" placeholder="搜索证券代码" aria-label="搜索证券代码"><button data-icon="download" aria-label="导出筛选后的 CSV" title="导出筛选后的 CSV" id="csv"></button></div></div>
+<div class="scroll"><table id="table"></table></div>
+<div class="bar pager"><span id="total"></span><button id="prev" aria-label="上一页">‹</button><span id="page"></span><button id="next" aria-label="下一页">›</button></div>
+</section>
+<footer class="bar between"><span id="source"></span><button class="link" id="ledger">下载完整账本 JSON</button></footer></div>
+<section id="past" hidden>
+<div class="bar title"><h1>运行历史</h1><span id="pairHint" role="status"></span>
+<button id="compare" class="primary" disabled>比较两次运行</button></div>
+<div class="panel scroll"><table id="records"></table></div></section>
+</main>
+<dialog id="pairView" aria-labelledby="pairTitle">
+<div class="bar between"><h2 id="pairTitle">运行对比</h2><form method="dialog"><button aria-label="关闭">×</button></form></div>
+<div id="pairStatus" role="status"></div>
+<div id="pairBody"></div>
+<button id="pairFile" class="link" hidden>下载对比报告 JSON</button>
+</dialog>
+<dialog id="comparison" aria-labelledby="auditTitle">
+<div class="bar between"><h2 id="auditTitle">聚宽对账</h2><form method="dialog"><button aria-label="关闭">×</button></form></div>
+<div id="outcome" role="status"></div>
+<div class="scroll"><table id="diffs"></table></div>
+<button id="auditFile" class="link" hidden>下载对账结果 JSON</button>
+</dialog>
+</body></html>
